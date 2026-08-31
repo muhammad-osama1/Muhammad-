@@ -1,0 +1,347 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>For Ayuotoo </title>  
+    <style>  
+        :root {  
+            --pink: #ff4d6d;  
+            --soft-pink: #fff0f3;  
+            --dark-pink: #c9184a;  
+            --envelope-color: #ff85a1;  
+            --royal-pink: #ff0054;  
+            /* Day/Night Variables */  
+            --bg-color: #fff0f3;  
+            --text-color: #444;  
+            --card-bg: white;  
+        }  /* Night Mode Overrides */  
+    body.night-mode {  
+        --bg-color: #1a1a2e;  
+        --text-color: #e0e0e0;  
+        --card-bg: #16213e;  
+        --soft-pink: #0f3460;  
+    }  
+
+    body {  
+        margin: 0; font-family: 'Georgia', serif; background: var(--bg-color);  
+        color: var(--text-color);  
+        display: flex; flex-direction: column; justify-content: center; align-items: center;  
+        min-height: 100vh; overflow-x: hidden; transition: 0.5s ease-in-out;  
+    }  
+
+    .heart-bg { position: fixed; pointer-events: none; z-index: -1; animation: float linear forwards; }  
+    @keyframes float { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }  
+
+    /* Encouragement Heart */  
+    #encouragement-heart {  
+        position: fixed; bottom: 20px; right: 20px; font-size: 40px; cursor: pointer;  
+        z-index: 3000; animation: heartbeat 1.2s infinite; display: none;  
+    }  
+    @keyframes heartbeat {  
+        0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); }  
+    }  
+
+    /* Infinite Love Text */  
+    #infinite-love-container {  
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+        pointer-events: none; z-index: -2; overflow: hidden; font-size: 10px; opacity: 0.15;  
+    }  
+
+    #login-screen {  
+        position: fixed; inset: 0; background: var(--bg-color);  
+        display: flex; justify-content: center; align-items: center;  
+        z-index: 2000; transition: 0.8s;  
+    }  
+    .login-card { background: var(--card-bg); padding: 30px; border-radius: 25px; text-align: center; box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); width: 310px; }  
+      
+    .glow-name {  
+        color: var(--royal-pink); font-weight: bold;  
+        text-shadow: 0 0 10px rgba(255, 0, 84, 0.5);  
+        animation: namePulse 1.5s infinite ease-in-out;  
+        display: inline-block;  
+    }  
+    @keyframes namePulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } }  
+
+    input { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #ffccd5; border-radius: 12px; text-align: center; outline: none; box-sizing: border-box; background: var(--card-bg); color: var(--text-color); }  
+      
+    .fingerprint-wrapper {  
+        margin: 20px auto; width: 80px; height: 80px;  
+        cursor: pointer; position: relative;  
+        display: flex; justify-content: center; align-items: center;  
+        border-radius: 50%; background: var(--card-bg);  
+        border: 2px solid var(--soft-pink); transition: 0.3s;  
+    }  
+    .fp-svg { width: 50px; height: 50px; fill: #ddd; transition: 0.4s; }  
+    .scan-line {  
+        position: absolute; width: 80%; height: 3px; background: var(--royal-pink);  
+        border-radius: 10px; top: 20%; left: 10%; display: none;   
+        box-shadow: 0 0 15px var(--royal-pink); animation: scanMove 1.5s linear infinite;  
+    }  
+    @keyframes scanMove { 0% { top: 20%; opacity: 0; } 50% { opacity: 1; } 100% { top: 80%; opacity: 0; } }  
+    .fingerprint-wrapper.pressing .fp-svg { fill: var(--pink); filter: drop-shadow(0 0 5px var(--pink)); }  
+    .fingerprint-wrapper.pressing .scan-line { display: block; }  
+
+    .song-box { margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ffccd5; }  
+    .song-text { font-size: 12px; color: #666; font-style: italic; display: block; margin-bottom: 8px; line-height: 1.4; }  
+    .song-link { color: var(--pink); text-decoration: none; font-weight: bold; font-size: 13px; }  
+
+    #nav-menu {  
+        display: none; position: fixed; top: 15px; z-index: 1500;  
+        background: var(--card-bg); padding: 5px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);  
+    }  
+    .nav-btn { background: none; border: none; padding: 10px 15px; color: var(--dark-pink); font-weight: bold; cursor: pointer; border-radius: 25px; font-size: 11px; }  
+    .nav-btn.active { background: var(--pink); color: white; }  
+
+    #main-content { display: none; width: 100%; flex-direction: column; align-items: center; padding-top: 80px; }  
+    .section { display: none; width: 90%; max-width: 350px; text-align: center; animation: fadeIn 0.5s ease; }  
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }  
+
+    /* --- Envelope Section --- */  
+    .envelope-wrapper { position: relative; width: 280px; height: 180px; margin: 100px auto 40px; cursor: pointer; background: #ff758f; border-radius: 0 0 10px 10px; }  
+    .flap {   
+        position: absolute; top: 0; width: 100%; height: 100%; background: var(--pink);   
+        clip-path: polygon(0 0, 50% 50%, 100% 0); transform-origin: top; transition: 0.6s; z-index: 4;   
+    }  
+    .envelope-front {   
+        position: absolute; bottom: 0; width: 100%; height: 100%; background: var(--envelope-color);   
+        clip-path: polygon(0 100%, 50% 50%, 100% 100%, 100% 100%, 0 100%); z-index: 3;  
+    }  
+    .envelope-sides {  
+        position: absolute; bottom: 0; width: 100%; height: 100%; background: #ff99ac;  
+        clip-path: polygon(0 0, 0 100%, 50% 50%, 100% 100%, 100% 0); z-index: 2;  
+    }  
+    .letter {   
+        position: absolute; bottom: 5px; left: 5%; width: 90%; background: white;   
+        z-index: 1; transition: 0.8s ease-in-out; padding: 15px; box-sizing: border-box;   
+        height: 160px; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 5px;  
+    }  
+    .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 0; }  
+    .envelope-wrapper.open .letter { transform: translateY(-180px); height: 400px; z-index: 10; overflow-y: auto; }  
+
+    .clickable { color: var(--royal-pink); font-weight: bold; text-decoration: underline; cursor: pointer; }  
+
+    .note-card { background: var(--card-bg); padding: 15px; border-radius: 12px; margin-bottom: 15px; border-left: 5px solid var(--pink); text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }  
+    .note-card p { margin: 0; font-size: 14px; color: var(--text-color); font-weight: bold; line-height: 1.5; }  
+
+    .timer-card { background: var(--card-bg); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.1); margin-bottom: 20px; }  
+    .t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }  
+    .t-num { font-size: 1.6rem; font-weight: bold; color: var(--dark-pink); }  
+    .t-lab { font-size: 0.7rem; color: #999; text-transform: uppercase; }  
+
+    #err { color: var(--dark-pink); font-size: 14px; margin-top: 15px; font-weight: bold; }  
+
+    /* Punishment Overlay */  
+    #punishment-screen {  
+        position: fixed; inset: 0; background: black; color: white;  
+        display: none; flex-direction: column; justify-content: center; align-items: center;  
+        z-index: 4000; text-align: center; padding: 20px;  
+    }  
+</style>  
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+</head>  
+<body>  <div id="infinite-love-container"></div>  <div id="encouragement-heart" onclick="showAffection()">💝</div>  <div id="punishment-screen">  
+    <h1 style="color: #ff0054;">YOU ARE IN PUNISHMENT MODE! 😡👋🏻</h1>  
+    <p style="font-size: 18px;">Daddy Muhammad is very angry. You lost all your lives.</p>  
+    <p style="font-size: 14px; color: #aaa;">To unlock again, you must type exactly:</p>  
+    <h3 style="color: #ff4d6d;">آسفة يا دادي محمد مش هكررها</h3>  
+    <input type="text" id="apology-input" placeholder="Type apology here..." style="width: 250px; margin-top: 20px;">  
+    <button onclick="checkApology()" style="padding: 10px 20px; background: var(--pink); border: none; color: white; border-radius: 10px; cursor: pointer; margin-top: 10px;">Forgive me</button>  
+</div>  <div id="login-screen">  
+    <div class="login-card">  
+        <div id="lives">❤️❤️❤️❤️</div>  
+        <h2>Welcome <span class="glow-name">Ayuotoo</span> ❤️</h2>  
+        <input type="text" id="user" placeholder="Enter Name">  
+        <input type="password" id="pass" placeholder="Enter Password">  <p style="font-size: 11px; color: #999; margin-top: 15px;">Hold Fingerprint to Unlock</p>  
+    <div class="fingerprint-wrapper" id="fp-btn">  
+        <div class="scan-line"></div>  
+        <svg class="fp-svg" viewBox="0 0 24 24">  
+            <path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.67-.2-.13-.24-.04-.55.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 5.57 1.39.24.14.32.44.18.68-.07.13-.21.2-.35.2zM4.86 9.08c-.26 0-.47-.21-.47-.47 0-1.19.2-2.35.59-3.44.08-.24.35-.37.59-.29.24.08.37.34.29.59-.35.98-.53 2.02-.53 3.08 0 .27-.22.47-.47.47zm13.33 1.9c-.11 0-.21-.04-.3-.11-.2-.17-.23-.48-.06-.68 1.43-1.68 2.21-3.81 2.21-6.01 0-.17.01-.33.02-.5.02-.26.25-.45.51-.43.26.02.45.25.43.51-.01.2-.02.39-.02.59 0 2.41-.86 4.74-2.42 6.57-.09.11-.23.17-.37.17zm-8.86 9.3c-.1 0-.2-.03-.29-.1-.21-.16-.25-.46-.09-.67 1.05-1.39 2.05-3.32 2.15-5.32.01-.26.24-.46.5-.45.26.01.46.24.45.5-.12 2.33-1.26 4.54-2.43 6.08-.07.11-.19.16-.29.16zm-1.89-1.24c-.14 0-.28-.06-.38-.17-1.33-1.57-2.06-3.56-2.06-5.61 0-3.34 2.1-6.28 5.22-7.33.25-.08.52.05.6.3.08.25-.05.52-.3.6-2.73.91-4.57 3.48-4.57 6.43 0 1.8.64 3.55 1.79 4.93.17.21.14.51-.07.68-.07.05-.15.07-.23.07z"/>  
+            <path d="M12.01 20.99c-1.95 0-4.04-1.01-5.88-2.85-.18-.18-.18-.48 0-.67.18-.18.48-.18.67 0 1.68 1.68 3.55 2.57 5.21 2.57 3.65 0 6.64-2.3 7.64-5.88.07-.25.34-.39.59-.32.25.07.39.34.32.59-1.14 4.12-4.57 6.76-8.55 6.76zm-1.74-2.41c-.22 0-.41-.15-.46-.37-.06-.26.1-.52.36-.58 4.29-1.01 7.37-4.83 7.37-9.25 0-1.86-.71-3.62-1.99-4.96-.18-.19-.17-.49.02-.67.19-.18.49-.17.67.02 1.45 1.52 2.25 3.53 2.25 5.61 0 4.95-3.46 9.24-8.22 10.15-.05.05-.11.05-.17.05z"/>  
+        </svg>  
+    </div>  
+
+    <p id="err"></p>  
+    <div class="song-box">  
+        <span class="song-text">"A song I give to you so that you will always remember me in my absence"</span>  
+        <a href="https://youtu.be/iMZ1skkbUWI" target="_blank" class="song-link">🎵 Listen: عمرو دياب - يوم ما اتقابلنا</a>  
+    </div>  
+</div>
+
+</div>  <div id="nav-menu">  
+    <button class="nav-btn active" onclick="tab('msg', this)">Message For You</button>  
+    <button class="nav-btn" onclick="tab('notes', this)">Notes</button>  
+    <button class="nav-btn" onclick="tab('since', this)">Since We Met</button>  
+</div>  <div id="main-content">  
+    <div id="sec-msg" class="section" style="display: block;">  
+        <div class="envelope-wrapper" onclick="openLetter()">  
+            <div class="flap"></div>  
+            <div class="envelope-sides"></div>  
+            <div class="letter">  
+                <img src="https://r2.erweima.ai/i/1721832049000_301072.jpg" style="width:100%; border-radius:10px; margin-bottom:10px;">  
+                <div id="text-target" style="padding:5px; text-align:left; font-size:14px; line-height:1.6; color:#444;"></div>  
+                <div style="text-align:right; font-weight:bold; color:var(--pink); padding:10px;">Your Lover,<br>Muhammad Osama</div>  
+            </div>  
+            <div class="envelope-front"></div>  
+        </div>  
+    </div>  <div id="sec-notes" class="section">  
+    <div class="note-card"><p>Strengthen your relationship with God and maintain your prayers, as it is the secret to your peace and success.</p></div>  
+    <div class="note-card"><p>Focus on your studies and your future to build your own path, for you are ambitious and deserve the best.</p></div>  
+    <div class="note-card"><p>Always remain confident in your self-worth and your unique spirit, and never let anything dim your light.</p></div>  
+</div>  
+
+<div id="sec-since" class="section">  
+    <div class="timer-card">  
+        <h3 style="color:var(--pink); margin-bottom:5px;">Our Journey</h3>  
+        <span style="font-size:10px; color:#aaa;">Since Dec 21, 2024</span>  
+        <div class="t-grid">  
+            <div><span id="y" class="t-num">0</span><br><span class="t-lab">Years</span></div>  
+            <div><span id="m" class="t-num">0</span><br><span class="t-lab">Months</span></div>  
+            <div><span id="d" class="t-num">0</span><br><span class="t-lab">Days</span></div>  
+            <div><span id="h" class="t-num">0</span><br><span class="t-lab">Hours</span></div>  
+        </div>  
+        <p id="totalH" style="margin-top:20px; font-weight:bold; color:var(--pink); font-size:13px;"></p>  
+    </div>  
+
+    <div class="timer-card" style="border: 2px solid var(--soft-pink);">  
+        <h3 style="color:var(--royal-pink); margin-bottom:5px;">21st Birthday Countdown</h3>  
+        <span style="font-size:10px; color:#aaa;">Dec 26, 2026</span>  
+        <div class="t-grid">  
+            <div><span id="cd-d" class="t-num">0</span><br><span class="t-lab">Days</span></div>  
+            <div><span id="cd-h" class="t-num">0</span><br><span class="t-lab">Hours</span></div>  
+            <div><span id="cd-m" class="t-num">0</span><br><span class="t-lab">Min</span></div>  
+            <div><span id="cd-s" class="t-num">0</span><br><span class="t-lab">Sec</span></div>  
+        </div>  
+    </div>  
+</div>
+
+</div>  <script>  
+    const fullText = `My Dearest Aya,  
+      
+As I sit down to write this letter, my heart overflows with gratitude and love for you. I want to take a moment to thank you from the depths of my soul for standing by me during the toughest time of my life. When I was drowning in sadness and battling my own demons, your unwavering patience, presence, and understanding became my lifeline...  
+You didn’t have to stay; you could have walked away. But you chose to stand by my side, holding my hand and lifting me up when I felt like I couldn't rise. Your love has been my guiding light, and it has given me hope for better days ahead. I promise you that every day, I am striving to be better—for myself and for us, ya Om Marwan. 💋  
+I often find myself reminiscing about the day we first met. That day at the restaurant was etched in my heart forever. I remember the pure joy I felt as I looked into your eyes... I love those eyes, and more than that, I love you.  
+As we journey forward together, I envision a beautiful future filled with laughter, love, and growth. I long for the day when you will be my wife, not just in this world but in the afterlife as well.  
+Aya, you are my everything. Thank you for being Mi Vida & Ayuotoo.`;  
+      
+    let attempts = 0;  
+    let isTyping = false;  
+    let charIndex = 0;  
+    let pressTimer;  
+  
+    // Day/Night Logic  
+    function checkTime() {  
+        const hour = new Date().getHours();  
+        if (hour >= 18 || hour < 6) {  
+            document.body.classList.add('night-mode');  
+        } else {  
+            document.body.classList.remove('night-mode');  
+        }  
+    }  
+    setInterval(checkTime, 60000);  
+    checkTime();  
+  
+    // Infinite Love Background  
+    const loveLines = ["I LOVE YOU AYA ", "FOREVER YOURS ", "YOU ARE MY EVERYTHING ", "DADDY LOVES YOU "];  
+    function initInfiniteLove() {  
+        const container = document.getElementById('infinite-love-container');  
+        let content = "";  
+        for(let i=0; i<100; i++) {  
+            content += `<p style="margin:5px; display:inline-block;">${loveLines[Math.floor(Math.random()*loveLines.length)]}</p>`;  
+        }  
+        container.innerHTML = content;  
+    }  
+    initInfiniteLove();  
+  
+    function createHeart() {  
+        const h = document.createElement('div');  
+        h.innerHTML = "❤️"; h.className = 'heart-bg';  
+        h.style.left = Math.random() * 100 + 'vw';  
+        h.style.top = '100vh';  
+        h.style.fontSize = Math.random() * 20 + 10 + 'px';  
+        h.style.animationDuration = Math.random() * 3 + 3 + 's';  
+        document.body.appendChild(h);  
+        setTimeout(() => h.remove(), 5000);  
+    }  
+    setInterval(createHeart, 400);  
+  
+    function showAffection() {  
+        confetti({ particleCount: 50, spread: 40 });  
+        const quotes = ["You are my world", "Aya + Muhammad = 4Ever", "I'm so proud of you", "Keep smiling, my queen"];  
+        alert(quotes[Math.floor(Math.random()*quotes.length)]);  
+    }  
+  
+    const fpBtn = document.getElementById('fp-btn');  
+    function startPress(e) {  
+        e.preventDefault();  
+        fpBtn.classList.add('pressing');  
+        pressTimer = setTimeout(validate, 1500);   
+    }  
+    function endPress() {  
+        fpBtn.classList.remove('pressing');  
+        clearTimeout(pressTimer);  
+    }  
+    fpBtn.addEventListener('mousedown', startPress);  
+    fpBtn.addEventListener('mouseup', endPress);  
+    fpBtn.addEventListener('touchstart', startPress);  
+    fpBtn.addEventListener('touchend', endPress);  
+  
+    function validate() {  
+        const u = document.getElementById('user').value;  
+        const p = document.getElementById('pass').value;  
+        if(u === "Aya" && p === "1201") {  
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });  
+            document.getElementById('login-screen').style.opacity = '0';  
+            document.getElementById('encouragement-heart').style.display = 'block';  
+            setTimeout(() => {  
+                document.getElementById('login-screen').style.display = 'none';  
+                document.getElementById('nav-menu').style.display = 'block';  
+                document.getElementById('main-content').style.display = 'flex';  
+                setInterval(updateAllTimers, 1000);  
+                updateAllTimers();  
+            }, 800);  
+        } else {  
+            attempts++;  
+            updateLives();  
+            const msgs = ["حاولي تاني يا بيتش  🙄", "احا انتي بتعملي اي 🤨", "خخخخخخخخخخخ دادي غضبان 💔", "خخخخخخخخخخ كفاية دادي غضبان 😤"];  
+            document.getElementById('err').innerText = msgs[attempts-1] || "Locked!";  
+            if(attempts >= 4) {  
+                document.getElementById('punishment-screen').style.display = 'flex';  
+            }  
+        }  
+    }  
+  
+    function checkApology() {  
+        const val = document.getElementById('apology-input').value;  
+        if(val === "اسفه دادي") {  
+            attempts = 0;  
+            updateLives();  
+            document.getElementById('punishment-screen').style.display = 'none';  
+            document.getElementById('err').innerText = "Daddy forgives you. Try again.";  
+            document.getElementById('apology-input').value = "";  
+        } else {  
+            alert("Wrong apology! Type it correctly.");  
+        }  
+    }  
+  
+    function updateLives() {  
+        let s = ""; for(let i=0; i<4; i++) s += (i < 4-attempts) ? "❤️" : "💔";  
+        document.getElementById('lives').innerText = s;  
+    }  
+  
+    function tab(id, btn) {  
+        document.querySelectorAll('.section').forEach(s => s.style.display = 'none');  
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));  
+        document.getElementById('sec-' + id).style.display = 'block';  
+        btn.classList.add('active');  
+    }  
+  
+    function openLetter() {  
+        const env = document.querySelector('.envelope-wrapper');  
+        env.classList.toggle('open');  
+        if(env.classList.contains('open') && !isTyping) {  
+            isTyping = true;  
+            typeWriter();  
+        }  
+    }  
+
